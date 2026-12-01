@@ -261,7 +261,12 @@ class TraceDataset(Dataset):
 class TraceDatasetBW(TraceDataset):
     def __init__(self, file_list, label_dict, cache, bit_select): #, cols=1, device=None):
         self.bit_mask = 1 << bit_select
-        super().__init__(file_list, label_dict, cache) #, cols=cols, device=device)
+
+        nlabel_dict = {0:[], 1:[]}
+        for label, indices in label_dict.items():
+            nlabel_dict[1 if label & self.bit_mask else 0].extend(indices)
+
+        super().__init__(file_list, nlabel_dict, cache) #, cols=cols, device=device)
 
     def process_label(self, label):
         return 1 if label & self.bit_mask else 0

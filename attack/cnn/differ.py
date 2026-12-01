@@ -15,7 +15,7 @@ import numpy as np
 
 from classes import argparser, Regression
 
-FIGX = 8
+FIGX = 10
 FIGY = 6
 
 ## Args + DB Info -----------------------------------
@@ -24,11 +24,22 @@ argparser.add_argument("dataset1", type=str, help="First Trace Dataset")
 argparser.add_argument("trace1",   type=int, help="First Trace Label")
 argparser.add_argument("dataset2", type=str, help="Second Trace Dataset")
 argparser.add_argument("trace2",   type=int, help="Second Trace Label")
-argparser.add_argument("prompt", nargs=argparse.REMAINDER, help="Additional diff pairs")
+argparser.add_argument("-L", "--labels", nargs="+", default=[])
+argparser.add_argument(      "--title", default=None)
+argparser.add_argument(      "--dpi", default=None, type=int)
+argparser.add_argument(      "--large", dest="dpi", const=300, action="store_const")
+argparser.add_argument(      "--save", nargs="?", default=None, const="plot.svg")
+argparser.add_argument(      "--noplot", action="store_true", help="Do not do any plotting")
+argparser.add_argument(      "--extra", default=[], nargs="+", help="Additional diff pairs")
 args = argparser.parse_args()
 
 regression = Regression(args)
 regression.load()
+
+## Plot Parameters ----------------------------------
+
+if args.dpi: plt.rcParams['figure.dpi'] = args.dpi
+plt.rcParams['figure.autolayout'] = True
 
 ## Datasets -----------------------------------------
 
@@ -40,12 +51,12 @@ except KeyError:
     print(*regression.datasets.keys())
     exit(1)
 
-assert (len(args.prompt) % 4) == 0, "Additional arguments must be divisible by 4"
-for i in range(0, len(args.prompt), 4):
-    datasets.append(regression.datasets[args.prompt[i+0]])
-    datasets.append(regression.datasets[args.prompt[i+2]])
-    traces.append(int(args.prompt[i+1]))
-    traces.append(int(args.prompt[i+3]))
+assert (len(args.extra) % 4) == 0, "Additional arguments must be divisible by 4"
+for i in range(0, len(args.extra), 4):
+    datasets.append(regression.datasets[args.extra[i+0]])
+    datasets.append(regression.datasets[args.extra[i+2]])
+    traces.append(int(args.extra[i+1]))
+    traces.append(int(args.extra[i+3]))
 
 regression.build_datasets(*datasets)
 
@@ -56,8 +67,12 @@ fig, ax = plt.subplots(1, figsize=(FIGX, FIGY))
 
 ## Main ---------------------------------------------
 
-ax.set_title("Differential Power Traces")
-#f"Diff {args.dataset1}[{args.trace1}]-{args.dataset2}[{args.trace2 if args.trace2 != -1 else 'avg'}]")
+if args.title:
+    ax.set_title(args.title)
+else:
+    ax.set_title("Differential Power Traces")
+ax.set_xlabel("Time (us)")
+ax.set_ylabel("Normalized Power")
 
 for i in range(0, len(datasets), 2):
     dataset1 = datasets[i]
@@ -79,16 +94,23 @@ for i in range(0, len(datasets), 2):
 
     power_t1 = trace1.sum() # / dataset1.trace_scale
     power_t2 = trace2.sum() # / dataset2.trace_scale
-    print(f"Power {dataset1.name[:-4]} : {power_t1}")
-    print(f"Power {dataset2.name[:-4]} : {power_t2}")
+    n1 = dataset1.name.split(":")[0]
+    n2 = dataset2.name.split(":")[0]
+    print(f"Power {n1}[{traces[i]}] : {power_t1}")
+    print(f"Power {n2}[{traces[i+1]}] : {power_t2}")
 
     time = np.linspace(start, stop, num=len(trace1))
-    ax.plot(time, trace1-trace2, alpha=0.5, linestyle='solid', label=f"{dataset1.name[:-4]}[{traces[i]}]-{dataset2.name[:-4]}[{traces[i+1] if traces[i+1] != -1 else 'avg'}]")
-#f"Diff {args.dataset1}[{args.trace1}]-{args.dataset2}[{args.trace2 if args.trace2 != -1 else 'avg'}]")
+    if i < len(args.labels):
+        label = args.labels[i]
+    else:
+        label = f"{n1}[{traces[i]}]-{n2}[{traces[i+1] if traces[i+1] != -1 else 'avg'}]"
+    ax.plot(time, trace1-trace2, alpha=0.5, linestyle='solid', label=label)
 
 ax.legend()
-try:
-    plt.show()
-except KeyboardInterrupt:
-    print("Exiting")
+if args.save: plt.savefig(args.save)
+if not args.noplot:
+    try:
+        plt.show()
+    except KeyboardInterrupt:
+        print("Exiting")
 

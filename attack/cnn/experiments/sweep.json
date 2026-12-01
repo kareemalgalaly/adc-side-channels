@@ -1,0 +1,668 @@
+{
+  "networks": {
+    "cnn_0": {
+      "definition": "C(5,5,1):R:P(5,5):C(5,3,1):R:P(5,5):F(100):R:BN1:F(100):R:BN1:F(100):R:BN1:F(2):S",
+      "type": "bitwise"
+    },
+    "pcnn_61": {
+      "definition": "T(cnn_0,GWLUVTDKGW8291,15,cnn_0,HCD7QS8UK0WZAJ,15):F(100):R:BN1:F(100):R:BN1:F(100):R:BN1:F(2):S",
+      "type": "bitwise"
+    },
+    "pcnn_74": {
+      "definition": "T(cnn_0,GWLUVTDKGW8291,15,cnn_0,HCD7QS8UK0WZAJ,15):F(100):R:F(100):R:F(100):R:F(2):S",
+      "type": "bitwise"
+    }
+  },
+  "datasets": {
+    "nlg_xp_tt": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0
+    },
+    "dig_xp_tt": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1
+    },
+    "cmb_xp_tt": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2
+    },
+    "nlg_xp_ss": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0
+    },
+    "dig_xp_ss": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1
+    },
+    "cmb_xp_ss": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2
+    },
+    "nlg_xp_fs": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0
+    },
+    "dig_xp_fs": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1
+    },
+    "cmb_xp_fs": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2
+    },
+    "nlg_xp_ttautoscale": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "autoscale"
+    },
+    "dig_xp_ttautoscale": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "autoscale"
+    },
+    "cmb_xp_ttautoscale": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "autoscale"
+    },
+    "nlg_xp_ssautoscale": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "autoscale"
+    },
+    "dig_xp_ssautoscale": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "autoscale"
+    },
+    "cmb_xp_ssautoscale": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "autoscale"
+    },
+    "nlg_xp_fsautoscale": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "autoscale"
+    },
+    "dig_xp_fsautoscale": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "autoscale"
+    },
+    "cmb_xp_fsautoscale": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "autoscale"
+    },
+    "nlg_xp_ttzscore": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "zscore"
+    },
+    "dig_xp_ttzscore": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "zscore"
+    },
+    "cmb_xp_ttzscore": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "zscore"
+    },
+    "nlg_xp_sszscore": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "zscore"
+    },
+    "dig_xp_sszscore": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "zscore"
+    },
+    "cmb_xp_sszscore": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "zscore"
+    },
+    "nlg_xp_fszscore": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "zscore"
+    },
+    "dig_xp_fszscore": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "zscore"
+    },
+    "cmb_xp_fszscore": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "zscore"
+    },
+    "nlg_xp_ttrobust": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "robust"
+    },
+    "dig_xp_ttrobust": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "robust"
+    },
+    "cmb_xp_ttrobust": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "robust"
+    },
+    "nlg_xp_ssrobust": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "robust"
+    },
+    "dig_xp_ssrobust": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "robust"
+    },
+    "cmb_xp_ssrobust": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "robust"
+    },
+    "nlg_xp_fsrobust": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "robust"
+    },
+    "dig_xp_fsrobust": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "robust"
+    },
+    "cmb_xp_fsrobust": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "robust"
+    },
+    "nlg_xp_tttautoscale": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "tautoscale"
+    },
+    "dig_xp_tttautoscale": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "tautoscale"
+    },
+    "cmb_xp_tttautoscale": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "tautoscale"
+    },
+    "nlg_xp_sstautoscale": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "tautoscale"
+    },
+    "dig_xp_sstautoscale": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "tautoscale"
+    },
+    "cmb_xp_sstautoscale": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "tautoscale"
+    },
+    "nlg_xp_fstautoscale": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "tautoscale"
+    },
+    "dig_xp_fstautoscale": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "tautoscale"
+    },
+    "cmb_xp_fstautoscale": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "tautoscale"
+    },
+    "nlg_xp_tttzscore": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "tzscore"
+    },
+    "dig_xp_tttzscore": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "tzscore"
+    },
+    "cmb_xp_tttzscore": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "tzscore"
+    },
+    "nlg_xp_sstzscore": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "tzscore"
+    },
+    "dig_xp_sstzscore": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "tzscore"
+    },
+    "cmb_xp_sstzscore": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "tzscore"
+    },
+    "nlg_xp_fstzscore": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "tzscore"
+    },
+    "dig_xp_fstzscore": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "tzscore"
+    },
+    "cmb_xp_fstzscore": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "tzscore"
+    },
+    "nlg_xp_tttrobust": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "trobust"
+    },
+    "dig_xp_tttrobust": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "trobust"
+    },
+    "cmb_xp_tttrobust": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "trobust"
+    },
+    "nlg_xp_sstrobust": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "trobust"
+    },
+    "dig_xp_sstrobust": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "trobust"
+    },
+    "cmb_xp_sstrobust": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "trobust"
+    },
+    "nlg_xp_fstrobust": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "trobust"
+    },
+    "dig_xp_fstrobust": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "trobust"
+    },
+    "cmb_xp_fstrobust": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "trobust"
+    },
+    "nlg_xp_ttraw": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "raw"
+    },
+    "dig_xp_ttraw": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "raw"
+    },
+    "cmb_xp_ttraw": {
+      "path": "cmb_xp_tt",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "raw"
+    },
+    "nlg_xp_ssraw": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "raw"
+    },
+    "dig_xp_ssraw": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "raw"
+    },
+    "cmb_xp_ssraw": {
+      "path": "cmb_xp_ss",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "raw"
+    },
+    "nlg_xp_fsraw": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 0,
+      "normalizer": "raw"
+    },
+    "dig_xp_fsraw": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "column": 1,
+      "normalizer": "raw"
+    },
+    "cmb_xp_fsraw": {
+      "path": "cmb_xp_fs",
+      "format": "raw_s\\d+_(\\d+)\\.txt",
+      "type": "raw",
+      "len": 2560,
+      "columns": 2,
+      "normalizer": "raw"
+    }
+  },
+  "tests": [
+    {
+      "desc": "Automated",
+      "learning_rate": [
+        0.0003
+      ],
+      "learning_decay": 2.5e-05,
+      "val_acc_cut": 0.2,
+      "optimizer": "Amsgrad",
+      "max_epochs": 5000,
+      "networks": [
+        "cnn_0"
+      ],
+      "datasets": [
+        "nlg_xp_tt"
+      ],
+      "test_dataset": [
+        "nlg_xp_ss"
+      ],
+      "train_split": 0.4
+    },
+    {
+      "desc": "Automated",
+      "learning_rate": [
+        0.0003
+      ],
+      "learning_decay": 2.5e-05,
+      "val_acc_cut": 0.2,
+      "optimizer": "Amsgrad",
+      "max_epochs": 5000,
+      "networks": [
+        "cnn_0"
+      ],
+      "datasets": [
+        "dig_xp_tt"
+      ],
+      "test_dataset": [
+        "dig_xp_ss"
+      ],
+      "train_split": 0.4
+    },
+    {
+      "desc": "Automated",
+      "learning_rate": [
+        0.0003
+      ],
+      "learning_decay": 2.5e-05,
+      "val_acc_cut": 0.2,
+      "optimizer": "Amsgrad",
+      "max_epochs": 5000,
+      "networks": [
+        "pcnn_61",
+        "pcnn_74"
+      ],
+      "datasets": [
+        "cmb_xp_tt"
+      ],
+      "test_dataset": [
+        "cmb_xp_ss"
+      ]
+    }
+  ],
+  "defaults": {
+    "sample_mode": [
+      "MAX"
+    ],
+    "sample_interval": 1e-07,
+    "sample_duration": 0.000256,
+    "columns": 1,
+    "normalizer": "autoscale",
+    "trace_scale": 1,
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss",
+    "loss_se": "MSELoss",
+    "learning_rate": 0.0005,
+    "learning_decay": 0,
+    "max_learn_rate": 0.05,
+    "max_epochs": 5000,
+    "max_accuracy": 0.99,
+    "max_loss": 0.0,
+    "batch_size": -1,
+    "train_split": 1
+  }
+}

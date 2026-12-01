@@ -36,6 +36,7 @@ argparser.add_argument(      "--overwrite", action="store_true")
 pwd      = os.path.dirname(os.path.abspath(__file__))
 proj_dir = os.path.dirname(os.path.dirname(pwd))
 data_dir = os.path.join(proj_dir, 'analog', 'outfiles')
+json_dir = os.path.join(pwd, 'experiments')
 
 # Base ###########################################
 
@@ -439,7 +440,7 @@ class Regression:
     # --------------------------------------------
 
     def load(self):
-        with open(self.json, "r") as file: 
+        with open(os.path.join(json_dir, self.json), "r") as file: 
             self.dict = json.load(file)
 
         self.defaults = self.dict['defaults']

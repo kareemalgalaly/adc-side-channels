@@ -14,7 +14,7 @@ import numpy as np
 
 from classes import argparser, Regression
 
-FIGX = 8
+FIGX = 10
 FIGY = 6
 
 ## Args + DB Info -----------------------------------
@@ -25,7 +25,14 @@ argparser.add_argument("-H", "--histogram", action="store_true", help="Plot hist
 argparser.add_argument("-S", "--stack", action="store_true", help="Stack traces on same plot")
 argparser.add_argument("-L", "--labels", nargs="+", default=[])
 argparser.add_argument(      "--title", default=None)
-argparser.add_argument("--large", action="store_true")
+argparser.add_argument(      "--dpi", default=None, type=int)
+argparser.add_argument(      "--large", dest="dpi", const=300, action="store_const")
+argparser.add_argument(      "--save", nargs="?", default=None, const="plot.svg")
+argparser.add_argument(      "--noplot", action="store_true", help="Do not do any plotting")
+argparser.add_argument(      "--ymax", type=float, default=None, help="")
+argparser.add_argument(      "--ymin", type=float, default=None, help="")
+argparser.add_argument(      "--xmax", type=float, default=None, help="")
+argparser.add_argument(      "--xmin", type=float, default=None, help="")
 args = argparser.parse_args()
 
 regression = Regression(args)
@@ -33,7 +40,7 @@ regression.load()
 
 ## Plot Parameters ----------------------------------
 
-if args.large: plt.rcParams['figure.dpi'] = 300
+if args.dpi: plt.rcParams['figure.dpi'] = args.dpi
 plt.rcParams['figure.autolayout'] = True
 
 ## Datasets -----------------------------------------
@@ -117,9 +124,14 @@ for label, ax in zip(args.traces, axs):
                     ax.plot(time, trace_i, alpha=0.5, label=f"{lbl}[{i}]", linestyle='solid')
 
     if not args.stack: ax.legend()
+    ax.set_xlim(left=args.xmin, right=args.xmax)
+    ax.set_ylim(bottom=args.ymin, top=args.ymax)
 
 if args.stack: ax.legend()
-try:
-    plt.show()
-except KeyboardInterrupt:
-    print("Exiting")
+if args.save: plt.savefig(args.save)
+if not args.noplot:
+    try:
+        plt.show()
+    except KeyboardInterrupt:
+        print("Exiting")
+
